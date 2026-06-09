@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoF TV Speaker — Script &amp; Reviewer Comments</title>
+<style>
+  :root{
+    --ink:#1a1d29;
+    --muted:#6b7280;
+    --line:#e6e8ee;
+    --paper:#ffffff;
+    --bg:#f4f5f8;
+    --green:#1b7a4b;
+    --green-soft:#e8f4ec;
+    --accent:#0f6b3b;
+    --chip:#eef2ff;
+    --chip-ink:#3b4cca;
+    --amber:#d97706;
+    --amber-bg:#fff8ec;
+    --amber-bd:#f3d27a;
+    --mark:#fde68a;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- Header ---------- */
+  .header{
+    background:linear-gradient(135deg,#0f6b3b 0%,#16a34a 55%,#22c55e 100%);
+    color:#fff;
+    padding:46px 40px 40px;
+  }
+  .header-inner{max-width:1240px;margin:0 auto;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    background:rgba(255,255,255,.16);
+    padding:6px 14px;border-radius:999px;margin-bottom:18px;
+    backdrop-filter:blur(4px);
+  }
+  .header h1{
+    margin:0 0 10px;font-size:38px;line-height:1.15;font-weight:800;letter-spacing:-.02em;
+  }
+  .header p{margin:0;font-size:17px;max-width:760px;color:rgba(255,255,255,.92);}
+  .meta-row{
+    display:flex;flex-wrap:wrap;gap:26px;margin-top:26px;padding-top:22px;
+    border-top:1px solid rgba(255,255,255,.22);
+  }
+  .meta-item{display:flex;flex-direction:column;gap:2px;}
+  .meta-item .k{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.75);font-weight:700;}
+  .meta-item .v{font-size:15px;font-weight:600;}
+
+  /* ---------- Layout ---------- */
+  .wrap{max-width:1240px;margin:0 auto;padding:40px;}
+  .stat-bar{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:30px;
+  }
+  .stat{
+    background:var(--paper);border:1px solid var(--line);border-radius:14px;
+    padding:18px 20px;box-shadow:0 1px 2px rgba(16,24,40,.04);
+  }
+  .stat .num{font-size:26px;font-weight:800;color:var(--accent);letter-spacing:-.02em;}
+  .stat .lbl{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:2px;}
+
+  .legend{
+    display:flex;flex-wrap:wrap;gap:18px;align-items:center;
+    background:var(--paper);border:1px solid var(--line);border-radius:12px;
+    padding:12px 18px;margin-bottom:34px;font-size:13.5px;color:var(--muted);
+  }
+  .legend b{color:var(--ink);}
+  .legend .swatch{display:inline-block;width:30px;height:14px;border-radius:4px;background:var(--mark);vertical-align:middle;margin-right:7px;}
+  .legend .dot{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--amber);color:#fff;font-size:11px;font-weight:800;align-items:center;justify-content:center;margin-right:7px;vertical-align:middle;}
+
+  .section-title{
+    font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 18px;display:flex;align-items:center;gap:12px;
+  }
+  .section-title::after{content:"";flex:1;height:1px;background:var(--line);}
+
+  /* ---------- Script beats ---------- */
+  .beat{
+    display:grid;
+    grid-template-columns:1fr 360px;
+    gap:26px;
+    margin-bottom:22px;
+    align-items:start;
+  }
+  .script-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-left:4px solid var(--green);
+    border-radius:14px;
+    padding:22px 26px;
+    box-shadow:0 1px 3px rgba(16,24,40,.05);
+    position:relative;
+  }
+  .beat-head{
+    display:flex;align-items:center;gap:12px;margin-bottom:12px;
+  }
+  .beat-num{
+    width:30px;height:30px;flex:none;border-radius:50%;
+    background:var(--green-soft);color:var(--accent);
+    font-weight:800;font-size:14px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .beat-tag{
+    font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--chip-ink);background:var(--chip);
+    padding:5px 11px;border-radius:999px;
+  }
+  .script-text{font-size:17px;line-height:1.85;color:#22262f;margin:0;}
+
+  mark.anchor{
+    background:linear-gradient(transparent 58%, var(--mark) 58%);
+    padding:0 1px;border-radius:2px;
+    position:relative;white-space:normal;
+  }
+  mark.anchor sup{
+    font-size:11px;font-weight:800;color:#fff;background:var(--amber);
+    border-radius:50%;width:17px;height:17px;line-height:17px;text-align:center;
+    display:inline-block;margin-left:3px;vertical-align:super;
+  }
+
+  /* ---------- Comments column ---------- */
+  .comments{display:flex;flex-direction:column;gap:12px;padding-top:4px;}
+  .comment{
+    background:var(--amber-bg);
+    border:1px solid var(--amber-bd);
+    border-radius:12px;
+    padding:13px 15px 14px;
+    box-shadow:0 1px 2px rgba(16,24,40,.04);
+  }
+  .c-head{display:flex;align-items:center;gap:9px;margin-bottom:7px;}
+  .c-num{
+    width:22px;height:22px;border-radius:50%;flex:none;
+    background:var(--amber);color:#fff;font-size:12px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .c-tag{
+    font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    color:#92500a;
+  }
+  .c-note{font-size:13.5px;color:#3f3320;line-height:1.5;margin:0 0 8px;}
+  .c-quote{
+    font-size:13px;font-style:italic;color:#5a4410;line-height:1.5;
+    border-left:3px solid var(--amber-bd);padding-left:10px;margin:0;
+  }
+  .c-quote::before{content:"“";}
+  .c-quote::after{content:"”";}
+
+  /* ---------- Footer ---------- */
+  .footer{
+    text-align:center;color:var(--muted);font-size:13px;
+    padding:30px 40px 50px;border-top:1px solid var(--line);margin-top:20px;
+  }
+  .footer strong{color:var(--ink);}
+
+  @media (max-width:900px){
+    .beat{grid-template-columns:1fr;}
+    .stat-bar{grid-template-columns:repeat(2,1fr);}
+    .header h1{font-size:30px;}
+    .wrap,.header{padding-left:22px;padding-right:22px;}
+  }
+</style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <span class="eyebrow">⛳ Middle of Funnel · Video Script + Reviewer Notes</span>
+      <h1>Portable Golf Simulator — TV Speaker Script</h1>
+      <p>The full gift script, broken into beats, with reviewer friction notes anchored to each line — flagging where a viewer might hesitate or have an unanswered question.</p>
+      <div class="meta-row">
+        <div class="meta-item"><span class="k">Project</span><span class="v">MoF TV Speaker</span></div>
+        <div class="meta-item"><span class="k">Format</span><span class="v">Spokesperson / UGC</span></div>
+        <div class="meta-item"><span class="k">Product</span><span class="v">Portable Golf Simulator</span></div>
+        <div class="meta-item"><span class="k">Angle</span><span class="v">Gift for him</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <div class="stat-bar">
+      <div class="stat"><div class="num">6</div><div class="lbl">Script beats</div></div>
+      <div class="stat"><div class="num">20</div><div class="lbl">Reviewer comments</div></div>
+      <div class="stat"><div class="num">~45s</div><div class="lbl">Est. read time</div></div>
+      <div class="stat"><div class="num">4</div><div class="lbl">Use cases shown</div></div>
+    </div>
+
+    <div class="legend">
+      <span><span class="swatch"></span><b>Highlighted phrase</b> = line a comment is anchored to</span>
+      <span><span class="dot">1</span><b>Numbered marker</b> maps to the matching comment card on the right</span>
+    </div>
+
+    <h2 class="section-title">Script · Beat by Beat with Comments</h2>
+
+    <!-- BEAT 1 -->
+    <div class="beat">
+      <div class="script-card">
+        <div class="beat-head"><span class="beat-num">1</span><span class="beat-tag">Hook</span></div>
+        <p class="script-text"><mark class="anchor">If you ever need a gift for your husband, your dad, or any guy in your life,<sup>1</sup></mark> <mark class="anchor">I promise you this is the perfect one.<sup>2</sup></mark></p>
+      </div>
+      <div class="comments">
+        <div class="comment">
+          <div class="c-head"><span class="c-num">1</span><span class="c-tag">Audience · friction</span></div>
+          <p class="c-note">Feels broad and gendered.</p>
+          <p class="c-quote">Is this actually for my person, or just generic guy-gift copy?</p>
+        </div>
+        <div class="comment">
+          <div class="c-head"><span class="c-num">2</span><span class="c-tag">Claim · friction</span></div>
+          <p class="c-note">“Perfect” is a big claim.</p>
+          <p class="c-quote">Perfect for who? What if he’s not that serious about golf?</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEAT 2 -->
+    <div class="beat">
+      <div class="script-card">
+        <div class="beat-head"><span class="beat-num">2</span><span class="beat-tag">Product Reveal</span></div>
+        <p class="script-text"><mark class="anchor">This is a portable golf simulator.<sup>3</sup></mark></p>
+      </div>
+      <div class="comments">
+        <div class="comment">
+          <div class="c-head"><span class="c-num">3</span><span class="c-tag">Product · friction</span></div>
+          <p class="c-note">Immediate questions about portability.</p>
+          <p class="c-quote">How portable is it really? Is it heavy? Does it fold up? Where do I store it?</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEAT 3 -->
+    <div class="beat">
+      <div class="script-card">
+        <div class="beat-head"><span class="beat-num">3</span><span class="beat-tag">What It Is</span></div>
+        <p class="script-text"><mark class="anchor">It’s a full golf experience.<sup>4</sup></mark> <mark class="anchor">It has swing analysis,<sup>5</sup></mark> <mark class="anchor">and it comes with access to iconic courses from around the world.<sup>6</sup></mark></p>
+      </div>
+      <div class="comments">
+        <div class="comment">
+          <div class="c-head"><span class="c-num">4</span><span class="c-tag">Clarity · friction</span></div>
+          <p class="c-note">Vague.</p>
+          <p class="c-quote">What does “full experience” mean? Does it feel realistic or more like a game?</p>
+        </div>
+        <div class="comment">
+          <div class="c-head"><span class="c-num">5</span><span class="c-tag">Accuracy · friction</span></div>
+          <p class="c-note">Accuracy unclear.</p>
+          <p class="c-quote">How accurate is the swing analysis? Does it track club path, ball speed, launch angle, distance?</p>
+        </div>
+        <div class="comment">
+          <div class="c-head"><span class="c-num">6</span><span class="c-tag">Access · friction</span></div>
+          <p class="c-note">Friction around access.</p>
+          <p class="c-quote">Is that included forever? Is there a subscription? How many courses? Are premium courses extra?</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEAT 4 -->
+    <div class="beat">
+      <div class="script-card">
+        <div class="beat-head"><span class="beat-num">4</span><span class="beat-tag">Who It’s For</span></div>
+        <p class="script-text"><mark class="anchor">It’s perfect for the golf obsessed,<sup>7</sup></mark> <mark class="anchor">and it’s made to fit in any room of your house<sup>8</sup></mark> <mark class="anchor">so you can play, no matter the weather outside.<sup>9</sup></mark></p>
+      </div>
+      <div class="comments">
+        <div class="comment">
+          <div class="c-head"><span class="c-num">7</span><span class="c-tag">Targeting · friction</span></div>
+          <p class="c-note">Good targeting, but may exclude casual golfers.</p>
+          <p class="c-quote">Would this be overkill if he only golfs sometimes?</p>
+        </div>
+        <div class="comment">
+          <div class="c-head"><span class="c-num">8</span><span class="c-tag">Space · biggest friction</span></div>
+          <p class="c-note">Biggest likely friction point.</p>
+          <p class="c-quote">Any room? What ceiling height do I need? How much space? Is it safe indoors?</p>
+        </div>
+        <div class="comment">
+          <div class="c-head"><span class="c-num">9</span><span class="c-tag">Safety · friction</span></div>
+          <p class="c-note">Strong benefit, but raises a worry.</p>
+          <p class="c-quote">Can you actually swing a real club inside without damaging anything?</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEAT 5 -->
+    <div class="beat">
+      <div class="script-card">
+        <div class="beat-head"><span class="beat-num">5</span><span class="beat-tag">Use Cases &amp; Ease</span></div>
+        <p class="script-text"><mark class="anchor">There are so many different ways that you can use it.<sup>10</sup></mark> You can connect straight to the TV, receive instant feedback on your swing, <mark class="anchor">practice shots at the range,<sup>11</sup></mark> <mark class="anchor">or just play a casual round from your living room.<sup>12</sup></mark> <mark class="anchor">We have it set up right here.<sup>13</sup></mark> <mark class="anchor">Super easy install<sup>14</sup></mark> and the best part is <mark class="anchor">you don’t need a course membership or a tee time,<sup>15</sup></mark> <mark class="anchor">and it comes with everything you need right in the box.<sup>16</sup></mark></p>
+      </div>
+      <div class="comments">
+        <div class="comment">
+          <div class="c-head"><span class="c-num">10</span><span class="c-tag">Copy · tighten</span></div>
+          <p class="c-note">Vague setup phrase — could be tightened. Viewers may want specifics fast.</p>
+        </div>
+        <div class="comment">
+          <div class="c-head"><span class="c-num">11</span><span class="c-tag">Feature · friction</span></div>
+          <p class="c-note">Range details unclear.</p>
+          <p class="c-quote">Is there a virtual range included? Does it show distance and accuracy?</p>
+        </div>
+        <div class="comment">
+          <div class="c-head"><span class="c-num">12</span><span class="c-tag">Logistics · friction</span></div>
+          <p class="c-note">Realism &amp; logistics.</p>
+          <p class="c-quote">Do I need a hitting mat/net? Can I use real balls?</p>
+        </div>
+        <div class="comment">
+          <div class="c-head"><span class="c-num">13</span><span class="c-tag">Proof · conditional</span></div>
+          <p class="c-note">Good proof moment — only if the video actually shows the setup clearly.</p>
+          <p class="c-quote">Show me the full space.</p>
+        </div>
+        <div class="comment">
+          <div class="c-head"><span class="c-num">14</span><span class="c-tag">Setup · skepticism</span></div>
+          <p class="c-note">Common skepticism.</p>
+          <p class="c-quote">How long does setup take? Is it one-person setup? Are tools required?</p>
+        </div>
+        <div class="comment">
+          <div class="c-head"><span class="c-num">15</span><span class="c-tag">Cost · friction</span></div>
+          <p class="c-note">Strong pain point, but cost comparison is missing.</p>
+          <p class="c-quote">Sure, but what does it cost compared to actually golfing?</p>
+        </div>
+        <div class="comment">
+          <div class="c-head"><span class="c-num">16</span><span class="c-tag">Claim · friction</span></div>
+          <p class="c-note">Important claim.</p>
+          <p class="c-quote">Everything? Mat, net, balls, sensor, software, projector/TV cables?</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEAT 6 -->
+    <div class="beat">
+      <div class="script-card">
+        <div class="beat-head"><span class="beat-num">6</span><span class="beat-tag">Value &amp; Close</span></div>
+        <p class="script-text"><mark class="anchor">No extra equipment required.<sup>17</sup></mark> <mark class="anchor">We have been loving it for our home setup<sup>18</sup></mark> <mark class="anchor">and it’s transformed how he stays sharp in the off season.<sup>19</sup></mark> <mark class="anchor">It really is the best gift for the guy in your life who seems to have it all.<sup>20</sup></mark></p>
+      </div>
+      <div class="comments">
+        <div class="comment">
+          <div class="c-head"><span class="c-num">17</span><span class="c-tag">Claim · red flag</span></div>
+          <p class="c-note">Potential red flag if not literally true.</p>
+          <p class="c-quote">Do I still need a TV, enough space, clubs, internet, subscription?</p>
+        </div>
+        <div class="comment">
+          <div class="c-head"><span class="c-num">18</span><span class="c-tag">Proof · soft</span></div>
+          <p class="c-note">Good personal proof, but soft.</p>
+          <p class="c-quote">What specifically do you love about it?</p>
+        </div>
+        <div class="comment">
+          <div class="c-head"><span class="c-num">19</span><span class="c-tag">Outcome · friction</span></div>
+          <p class="c-note">Strong use case.</p>
+          <p class="c-quote">Can it actually improve performance, or is it mostly entertainment?</p>
+        </div>
+        <div class="comment">
+          <div class="c-head"><span class="c-num">20</span><span class="c-tag">Value · friction</span></div>
+          <p class="c-note">Strong ending, but familiar — still needs price/value reassurance.</p>
+          <p class="c-quote">Is this worth the money?</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <strong>MoF TV Speaker</strong> · 6 beats · 20 reviewer friction notes anchored to the script
+  </footer>
+
+</body>
+</html>
